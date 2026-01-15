@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webtoon Character Generator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #f5f7ff, #e6e9ff);
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    .controls {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      width: 100%;
+    }
+
+    .preview {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      text-align: center;
+      color: #6a5acd;
+      margin-top: 0;
+    }
+
+    .character {
+      position: relative;
+      width: 200px;
+      height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .face {
+      position: absolute;
+      width: 120px;
+      height: 140px;
+      background: var(--skin-color, #f9d9b8);
+      border-radius: 50% 50% 45% 45%;
+      top: 40px;
+      z-index: 2;
+      border: 2px solid #d9b499;
+    }
+
+    .eyes {
+      position: absolute;
+      top: 90px;
+      width: 100%;
+      text-align: center;
+      z-index: 3;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .hair {
+      position: absolute;
+      width: 140px;
+      height: 160px;
+      background: var(--hair-color, #333);
+      border-radius: 50%;
+      top: 20px;
+      z-index: 1;
+      clip-path: ellipse(50% 60% at 50% 30%);
+    }
+
+    .outfit {
+      position: absolute;
+      width: 140px;
+      height: 100px;
+      background: var(--outfit-color, #6a5acd);
+      border-radius: 50% 50% 0 0;
+      bottom: 0;
+      z-index: 0;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    select, input[type="color"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .btn {
+      background: #6a5acd;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: #5a4ac0;
+    }
+
+    .instructions {
+      text-align: center;
+      color: #777;
+      font-style: italic;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="controls">
+      <h1>✨ Webtoon Character Creator</h1>
+      
+      <label for="skin">Skin Tone</label>
+      <input type="color" id="skin" value="#f9d9b8">
+
+      <label for="hair">Hair Color</label>
+      <input type="color" id="hair" value="#333333">
+
+      <label for="eyes">Eye Expression</label>
+      <select id="eyes">
+        <option value="😊">Happy 😊</option>
+        <option value="😍">In Love 😍</option>
+        <option value="😎">Cool 😎</option>
+        <option value="🥺">Sweet 🥺</option>
+        <option value="🤩">Excited 🤩</option>
+      </select>
+
+      <label for="outfit">Outfit Color</label>
+      <input type="color" id="outfit" value="#6a5acd">
+
+      <button class="btn" onclick="randomize()">🎲 Randomize!</button>
+      <p class="instructions">Tip: Press "Randomize" for fun combos!</p>
+    </div>
+
+    <div class="preview">
+      <div class="character" id="character">
+        <div class="hair"></div>
+        <div class="face"></div>
+        <div class="eyes">😊</div>
+        <div class="outfit"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const skinInput = document.getElementById('skin');
+    const hairInput = document.getElementById('hair');
+    const eyesSelect = document.getElementById('eyes');
+    const outfitInput = document.getElementById('outfit');
+    const character = document.getElementById('character');
+
+    function updateCharacter() {
+      character.style.setProperty('--skin-color', skinInput.value);
+      character.style.setProperty('--hair-color', hairInput.value);
+      character.style.setProperty('--outfit-color', outfitInput.value);
+      character.querySelector('.eyes').textContent = eyesSelect.value;
+    }
+
+    // Random color generator
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function randomize() {
+      const skinTones = ['#f9d9b8', '#e0ac8f', '#c18c6a', '#8d5524', '#3f2d25'];
+      const outfitColors = ['#6a5acd', '#ff6b6b', '#4ecdc4', '#ffd166', '#ef476f', '#06d6a0'];
+      
+      skinInput.value = skinTones[Math.floor(Math.random() * skinTones.length)];
+      hairInput.value = getRandomColor();
+      outfitInput.value = outfitColors[Math.floor(Math.random() * outfitColors.length)];
+      eyesSelect.selectedIndex = Math.floor(Math.random() * eyesSelect.options.length);
+      
+      updateCharacter();
+    }
+
+    // Attach event listeners
+    skinInput.addEventListener('input', updateCharacter);
+    hairInput.addEventListener('input', updateCharacter);
+    eyesSelect.addEventListener('change', updateCharacter);
+    outfitInput.addEventListener('input', updateCharacter);
+
+    // Initialize
+    updateCharacter();
+  </script>
+</body>
+  </html>
